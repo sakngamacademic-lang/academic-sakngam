@@ -19,6 +19,8 @@ export type GalleryItem = {
   badge?: string;
   /** แหล่ง/แพลตฟอร์ม แสดงใต้ชื่อ */
   meta?: string;
+  /** รูปตรา/โลโก้ในช่องมุมซ้ายบน (แทนไอคอน · ไอคอนย้ายไปข้าง meta) */
+  logo?: string;
 };
 
 const defaults: GalleryItem[] = [
@@ -133,7 +135,11 @@ export function PerspectiveGallery({
               <span aria-hidden="true" className="absolute inset-0 opacity-25 mix-blend-overlay [background-image:repeating-linear-gradient(115deg,transparent_0_14px,rgba(255,255,255,.35)_14px_15px)]" />
               <span aria-hidden="true" className="absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-white/25 to-transparent" />
               {it.badge && <span className="absolute right-4 top-4 rounded-full bg-white/90 px-2.5 py-0.5 text-[11px] font-semibold text-slate-900 shadow">{it.badge}</span>}
-              {Icon && (
+              {it.logo ? (
+                <span aria-hidden="true" className="absolute left-5 top-5 grid size-16 place-items-center rounded-2xl bg-white/90 p-1.5 shadow-lg ring-1 ring-white/60">
+                  <img src={it.logo} alt="" draggable={false} className="size-full object-contain" />
+                </span>
+              ) : Icon && (
                 <span aria-hidden="true" className="absolute left-5 top-5 grid size-14 place-items-center rounded-2xl bg-white/15 text-white ring-1 ring-white/30 backdrop-blur-sm">
                   <Icon className="size-7" />
                 </span>
@@ -141,7 +147,7 @@ export function PerspectiveGallery({
               <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/65 via-black/30 to-transparent p-5 pt-16 text-white">
                 <span className="block text-xl font-semibold leading-snug tracking-tight">{it.title}</span>
                 <span className="mt-1 block text-[13px] leading-snug text-white/80">{it.subtitle}</span>
-                {it.meta && <span className="mt-1 block text-[11px] uppercase tracking-wider text-white/55">{it.meta}</span>}
+                {(it.meta || (it.logo && Icon)) && <span className="mt-1 flex items-center gap-1.5 text-[11px] uppercase tracking-wider text-white/60">{it.logo && Icon && <Icon className="size-3.5" />}{it.meta}</span>}
                 {it.href && (
                   <span className={cn("mt-3 inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1.5 text-[13px] font-semibold text-slate-900 shadow transition-opacity duration-300", on ? "opacity-100" : "opacity-0")}>
                     {openLabel} <ArrowUpRight className="size-4" aria-hidden="true" />

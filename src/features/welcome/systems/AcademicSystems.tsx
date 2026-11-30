@@ -5,7 +5,8 @@ import { PerspectiveGallery, type GalleryItem } from "@/components/ui/perspectiv
  * ระบบงานวิชาการ (หน้าเยี่ยมชม) — ลิงก์ไปยังระบบภายนอกที่โรงเรียนใช้งาน (Google Apps Script / Padlet)
  * เปิดในแท็บใหม่ · ไม่ส่งข้อมูลใดจากหน้านี้ · ลิงก์ Padlet ตัดพารามิเตอร์ติดตาม (fbclid) ออกแล้ว
  */
-const SYSTEMS: GalleryItem[] = [
+const LOGO = "/school-logo.png";
+const SYSTEMS: GalleryItem[] = ([
   { title: "ระบบนิเทศ ver.1", subtitle: "นิเทศการจัดการเรียนการสอน", meta: "Google Apps Script", hue: 255, icon: ClipboardCheck,
     href: "https://script.google.com/macros/s/AKfycbxYH1YekHJiefcuZ5Cmn3fEd-CoOrngKHnqWyAh_FCS5VpOus-k6CxqqQd2hxe4J22N/exec" },
   { title: "ระบบนิเทศ ver.2", subtitle: "นิเทศการจัดการเรียนการสอน ฉบับปรับปรุง", meta: "Google Apps Script", hue: 185, icon: BadgeCheck, badge: "ฉบับปรับปรุง",
@@ -16,7 +17,7 @@ const SYSTEMS: GalleryItem[] = [
     href: "https://script.google.com/macros/s/AKfycby3I0lQaBLcEFTTQ3kc706VkJ0UPVv7bN75BbxNCKm4wHsVjnBORK3Defzt-SyU6eSf/exec" },
   { title: "ส่งงานวิชาการ", subtitle: "ช่องทางส่งงานวิชาการของครู", meta: "Padlet", hue: 300, icon: Send,
     href: "https://padlet.com/teach84/padlet-77lat3pjq8p5ilnk" },
-];
+] as GalleryItem[]).map((it) => ({ ...it, logo: LOGO }));
 
 export function AcademicSystems() {
   return (

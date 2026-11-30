@@ -5,6 +5,7 @@ import { BrandMark } from "./WelcomePage";
 import { VisitRail } from "./VisitRail";
 import { LocalCurriculum } from "./local/LocalCurriculum";
 import { PlanLinks } from "./plans/PlanLinks";
+import { AcademicSystems } from "./systems/AcademicSystems";
 import { usePublicVisit } from "./visit-api";
 import { isMissing } from "@/features/curriculum/categories/api";
 import "./welcome.css";
@@ -72,6 +73,8 @@ export function VisitPage() {
         <div className="section" id="local"><LocalCurriculum /></div>
         {/* จากหลักสูตรสู่แผนการสอน: ข้อมูลจาก plan-links.json · ลิงก์แผน = เอกสารที่อนุมัติเผยแพร่แล้วเท่านั้น */}
         <div className="section" id="plans"><PlanLinks visit={q.data} /></div>
+        {/* ระบบงานวิชาการ: ลิงก์ระบบภายนอก (เปิดแท็บใหม่) */}
+        <div className="section" id="systems"><AcademicSystems /></div>
       </main>
 
       <footer className="footnote">

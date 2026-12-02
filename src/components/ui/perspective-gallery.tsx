@@ -76,7 +76,7 @@ export function PerspectiveGallery({
       });
     };
     const loop = () => {
-      pos.current += (target.current - pos.current) * (reduce ? 1 : 0.1);
+      pos.current += (target.current - pos.current) * (reduce ? 1 : 0.075);
       if (Math.abs(target.current - pos.current) < 0.001) pos.current = target.current;
       draw();
       // วาดเฉพาะตอนกำลังเลื่อน แล้วหยุด (ไม่กินเครื่องตลอดเวลา)
@@ -112,11 +112,6 @@ export function PerspectiveGallery({
 
       <div
         ref={stage}
-        onPointerMove={(e) => {
-          if (e.pointerType !== "mouse") return;
-          const r = e.currentTarget.getBoundingClientRect();
-          setActive(clamp(Math.round(((e.clientX - r.left) / r.width) * (items.length - 1))));
-        }}
         onPointerDown={(e) => { if (e.pointerType !== "mouse") swipe.current = { id: e.pointerId, x: e.clientX, y: e.clientY }; }}
         onPointerUp={(e) => {
           const s = swipe.current;
@@ -125,7 +120,7 @@ export function PerspectiveGallery({
           const dx = e.clientX - s.x, dy = e.clientY - s.y;
           if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) setActive((a) => clamp(a + (dx < 0 ? 1 : -1)));
         }}
-        className="relative mt-10 h-[22rem] w-full max-w-5xl touch-pan-y [perspective:1400px] [transform-style:preserve-3d]"
+        className="relative mt-10 h-[22rem] w-full max-w-5xl touch-pan-y [perspective:1400px]"
       >
         {items.map((it, i) => {
           const on = i === active;
@@ -148,15 +143,13 @@ export function PerspectiveGallery({
                 <span className="block text-xl font-semibold leading-snug tracking-tight">{it.title}</span>
                 <span className="mt-1 block text-[13px] leading-snug text-white/80">{it.subtitle}</span>
                 {(it.meta || (it.logo && Icon)) && <span className="mt-1 flex items-center gap-1.5 text-[11px] uppercase tracking-wider text-white/60">{it.logo && Icon && <Icon className="size-3.5" />}{it.meta}</span>}
-                {it.href && (
-                  <span className={cn("mt-3 inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1.5 text-[13px] font-semibold text-slate-900 shadow transition-opacity duration-300", on ? "opacity-100" : "opacity-0")}>
-                    {openLabel} <ArrowUpRight className="size-4" aria-hidden="true" />
-                  </span>
-                )}
+                {it.href && (on
+                  ? <span className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-sm font-semibold text-slate-900 shadow-lg transition-transform group-hover:scale-105">{openLabel} <ArrowUpRight className="size-4" aria-hidden="true" /></span>
+                  : <span className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-white/50 px-3 py-1 text-xs text-white/85">แตะเพื่อเลือก</span>)}
               </span>
             </>
           );
-          const cls = "group relative block size-full overflow-hidden rounded-3xl border border-white/20 text-left shadow-2xl shadow-black/25 outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
+          const cls = "group relative block size-full cursor-pointer overflow-hidden rounded-3xl border border-white/20 text-left shadow-2xl shadow-black/25 outline-none transition-[filter] hover:brightness-110 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
           const bg = { background: `radial-gradient(120% 90% at 25% 15%, oklch(0.86 0.12 ${it.hue}), transparent 55%), radial-gradient(100% 80% at 85% 90%, oklch(0.52 0.15 ${it.hue + 40}), transparent 60%), oklch(0.3 0.06 ${it.hue + 20})` };
           return (
             <div key={it.title} ref={(el) => { cards.current[i] = el; }} className="absolute left-1/2 top-0 -ml-[min(8.5rem,30vw)] h-full w-[min(17rem,60vw)] will-change-transform">

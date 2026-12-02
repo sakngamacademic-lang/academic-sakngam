@@ -1,4 +1,4 @@
-import { BadgeCheck, ClipboardCheck, FolderOpen, Send, Users } from "lucide-react";
+import { ArrowUpRight, BadgeCheck, ClipboardCheck, FolderOpen, Send, Users } from "lucide-react";
 import { PerspectiveGallery, type GalleryItem } from "@/components/ui/perspective-gallery";
 
 /**
@@ -21,6 +21,7 @@ const SYSTEMS: GalleryItem[] = ([
 
 export function AcademicSystems() {
   return (
+    <>
     <PerspectiveGallery
       title="ระบบงานวิชาการ"
       items={SYSTEMS}
@@ -29,9 +30,22 @@ export function AcademicSystems() {
         <div className="w-full">
           <p className="label">Academic Systems</p>
           <h2 className="section__title">ระบบงาน<em>วิชาการ</em></h2>
-          <p className="visit__lede">ระบบที่ฝ่ายวิชาการโรงเรียนสักงามวิทยาใช้งาน · เลื่อนเมาส์ผ่านการ์ด ปัด หรือกดลูกศร แล้วกดการ์ดตรงกลางเพื่อเปิดระบบในแท็บใหม่</p>
+          <p className="visit__lede">ระบบที่ฝ่ายวิชาการโรงเรียนสักงามวิทยาใช้งาน · กดการ์ดด้านข้างเพื่อเลื่อนมาตรงกลาง แล้วกด “เปิดระบบ” หรือกดชื่อระบบด้านล่างเพื่อเปิดได้ทันที</p>
         </div>
       }
     />
+    <ul className="sys-quick" aria-label="เปิดระบบโดยตรง">
+      {SYSTEMS.map((s) => {
+        const Icon = s.icon;
+        return (
+          <li key={s.title}>
+            <a href={s.href} target="_blank" rel="noopener noreferrer" style={{ ["--h" as string]: s.hue }}>
+              {Icon && <Icon aria-hidden="true" />}<span>{s.title}</span><ArrowUpRight className="sys-quick__go" aria-hidden="true" />
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+    </>
   );
 }

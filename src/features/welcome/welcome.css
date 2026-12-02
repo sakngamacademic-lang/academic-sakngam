@@ -551,3 +551,11 @@
 .welcome .pl-layer.is-key { border-width: 1.5px; border-color: color-mix(in oklab, var(--c) 38%, transparent); box-shadow: 0 8px 20px -16px var(--c); }
 .welcome .pl-zone { display: inline-flex; align-items: center; gap: 4px; margin-top: 4px; font-size: 12px; font-weight: 600; color: var(--c); }
 .welcome .pl-zone svg { width: 13px; height: 13px; }
+/* ระบบงานวิชาการ: ปุ่มลัดเปิดระบบโดยตรง */
+.welcome .sys-quick { list-style: none; padding: 0; margin: var(--sp-5) auto 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; max-width: 60rem; }
+.welcome .sys-quick a { --h: 250; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 16px; border-radius: 999px; background: #fff; border: 1px solid color-mix(in oklch, oklch(0.55 0.12 var(--h)) 35%, var(--line)); color: var(--text-1); font-size: 14px; font-weight: 600; box-shadow: 0 6px 16px -12px rgba(20, 43, 78, 0.45); transition: transform 0.2s var(--ease-out), box-shadow 0.2s, background 0.2s; }
+.welcome .sys-quick a:hover { transform: translateY(-2px); background: color-mix(in oklch, oklch(0.92 0.05 var(--h)) 60%, #fff); box-shadow: 0 12px 22px -14px rgba(20, 43, 78, 0.55); }
+.welcome .sys-quick a:focus-visible { outline: 2px solid #142b4e; outline-offset: 3px; }
+.welcome .sys-quick svg { width: 17px; height: 17px; color: oklch(0.45 0.12 var(--h)); }
+.welcome .sys-quick .sys-quick__go { width: 15px; height: 15px; color: var(--text-3); }
+@media (prefers-reduced-motion: reduce) { .welcome .sys-quick a { transition: none; } }

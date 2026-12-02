@@ -56,6 +56,9 @@ export function VisitPage() {
           <p className="visit__lede">แสดงเฉพาะข้อมูลที่ฝ่ายวิชาการอนุมัติให้เผยแพร่ · อ่านอย่างเดียว</p>
         </section>
 
+        {/* ระบบงานวิชาการ: ลิงก์ระบบภายนอก (เปิดแท็บใหม่) */}
+        <div className="section" id="systems"><AcademicSystems /></div>
+
         {q.isPending ? <p className="section visit__muted"><Loader2 className="visit__lock visit__spin" aria-hidden="true" /> กำลังโหลดข้อมูล…</p>
           : q.isError || !q.data ? (
             <div className="section"><p className="visit__muted visit__empty">
@@ -73,8 +76,6 @@ export function VisitPage() {
         <div className="section" id="local"><LocalCurriculum /></div>
         {/* จากหลักสูตรสู่แผนการสอน: ข้อมูลจาก plan-links.json · ลิงก์แผน = เอกสารที่อนุมัติเผยแพร่แล้วเท่านั้น */}
         <div className="section" id="plans"><PlanLinks visit={q.data} /></div>
-        {/* ระบบงานวิชาการ: ลิงก์ระบบภายนอก (เปิดแท็บใหม่) */}
-        <div className="section" id="systems"><AcademicSystems /></div>
       </main>
 
       <footer className="footnote">

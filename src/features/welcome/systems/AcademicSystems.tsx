@@ -1,4 +1,4 @@
-import { ArrowUpRight, BadgeCheck, ClipboardCheck, FolderOpen, Send, Users } from "lucide-react";
+import { ArrowUpRight, BadgeCheck, ClipboardCheck, FolderOpen, Send, Users, UsersRound } from "lucide-react";
 import { PerspectiveGallery, type GalleryItem } from "@/components/ui/perspective-gallery";
 
 /**
@@ -15,6 +15,8 @@ const SYSTEMS: GalleryItem[] = ([
     href: "https://script.google.com/macros/s/AKfycbxpcekdurBwoQZyCmXt3sgaLM4leGlqt1glvi5ntgc5DpBKWyW-GMqfTtW8eEWfTRox/exec" },
   { title: "ระบบชุมนุม", subtitle: "กิจกรรมชุมนุม", meta: "Google Apps Script", hue: 15, icon: Users,
     href: "https://script.google.com/macros/s/AKfycby3I0lQaBLcEFTTQ3kc706VkJ0UPVv7bN75BbxNCKm4wHsVjnBORK3Defzt-SyU6eSf/exec" },
+  { title: "ระบบ PLC", subtitle: "ชุมชนแห่งการเรียนรู้ทางวิชาชีพ (PLC)", meta: "Google Apps Script", hue: 140, icon: UsersRound,
+    href: "https://script.google.com/macros/s/AKfycbyBO1PaxCq1rcFeqWGf3uuwdWrbMymFx_2bxJIthfHOkHQYFDKQi0zEoPlYl7-BD52t/exec" },
   { title: "ส่งงานวิชาการ", subtitle: "ช่องทางส่งงานวิชาการของครู", meta: "Padlet", hue: 300, icon: Send,
     href: "https://padlet.com/teach84/padlet-77lat3pjq8p5ilnk" },
 ] as GalleryItem[]).map((it) => ({ ...it, logo: LOGO }));
